@@ -1,0 +1,64 @@
+# Java DSA Solutions
+
+Comprehensive collection of Data Structures & Algorithms solutions in Java, with multiple approaches, detailed complexity analysis, and test cases.
+
+## Problem Categories
+
+| Category | Problems | Topics |
+|----------|----------|--------|
+| Arrays | TwoSum, ThreeSum, MaxSubarraySum, MergeIntervals, ProductExceptSelf | HashMap, Sliding Window, Prefix Sum, Sorting |
+| Strings | LongestSubstring, GroupAnagrams, ValidParentheses, PalindromicSubstring | Sliding Window, HashMap, Stack, DP |
+| Linked List | ReverseLinkedList, MergeSortedLists, DetectCycle, LRUCache | Two Pointers, Recursion, HashMap |
+| Trees | BinaryTreeTraversal, ValidateBST, LCA, MaxDepth, LevelOrder | DFS, BFS, Recursion |
+| Graphs | BFS, DFS, CourseSchedule, NumberOfIslands | BFS, DFS, Topological Sort, Union Find |
+| Dynamic Programming | ClimbingStairs, CoinChange, LCS, HouseRobber, Knapsack | Memoization, Tabulation |
+| Sorting | QuickSort, MergeSort, HeapSort | Divide & Conquer, Comparison-based |
+| Design | MinStack, MedianFinder, ImplementTrie | Stacks, Heaps, Trie |
+
+## Complexity Summary
+
+| Problem | Time | Space | Approach |
+|---------|------|-------|---------|
+| Two Sum | O(n) | O(n) | HashMap |
+| Three Sum | O(n²) | O(1) | Sort + Two Pointers |
+| Max Subarray | O(n) | O(1) | Kadane's Algorithm |
+| Merge Intervals | O(n log n) | O(n) | Sort + Greedy |
+| Longest Substring | O(n) | O(k) | Sliding Window |
+| Valid Parentheses | O(n) | O(n) | Stack |
+| LRU Cache | O(1) | O(n) | HashMap + Doubly Linked List |
+| Coin Change | O(n·m) | O(n) | DP Tabulation |
+| Knapsack | O(n·W) | O(n·W) | DP Table |
+| Course Schedule | O(V+E) | O(V+E) | Topological Sort / BFS |
+
+## Running Tests
+
+```bash
+mvn test
+mvn test -Dtest=ArraysTest
+mvn test -Dtest=TreesTest
+```
+
+## Build
+
+```bash
+mvn clean package
+```
+
+## Structure
+
+```
+src/
+├── main/java/com/dsa/
+│   ├── arrays/
+│   ├── strings/
+│   ├── linkedlist/
+│   ├── trees/
+│   ├── graphs/
+│   ├── dp/
+│   ├── sorting/
+│   └── design/
+└── test/java/com/dsa/
+    ├── ArraysTest.java
+    ├── StringsTest.java
+    └── ...
+```
