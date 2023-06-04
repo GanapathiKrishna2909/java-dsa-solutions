@@ -1,0 +1,47 @@
+package com.dsa.design;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+/**
+ * LeetCode #155 - Min Stack
+ *
+ * Design a stack that supports push, pop, top, and retrieving the minimum in O(1).
+ */
+public class MinStack {
+
+    // ─── Approach 1: Two stacks ───────────────────────────────────────────────
+    // One stack for values, one for tracking minimums
+    // Time: O(1) all operations, Space: O(n)
+    private final Deque<Integer> stack = new ArrayDeque<>();
+    private final Deque<Integer> minStack = new ArrayDeque<>();
+
+    public void push(int val) {
+        stack.push(val);
+        int newMin = minStack.isEmpty() ? val : Math.min(val, minStack.peek());
+        minStack.push(newMin);
+    }
+
+    public void pop() {
+        stack.pop();
+        minStack.pop();
+    }
+
+    public int top() { return stack.peek(); }
+
+    public int getMin() { return minStack.peek(); }
+
+    // ─── Approach 2: Single stack with encoded values ────────────────────────
+    // Encode (value, min) pairs in a single stack as long values
+    static class MinStackSingle {
+        private final Deque<long[]> stack = new ArrayDeque<>();
+
+        public void push(int val) {
+            long min = stack.isEmpty() ? val : Math.min(val, stack.peek()[1]);
+            stack.push(new long[]{val, min});
+        }
+        public void pop() { stack.pop(); }
+        public int top() { return (int) stack.peek()[0]; }
+        public int getMin() { return (int) stack.peek()[1]; }
+    }
+}
