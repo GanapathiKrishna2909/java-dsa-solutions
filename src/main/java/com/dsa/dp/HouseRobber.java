@@ -1,0 +1,55 @@
+package com.dsa.dp;
+
+/**
+ * LeetCode #198 - House Robber
+ * LeetCode #213 - House Robber II (circular)
+ *
+ * Rob houses for max money; cannot rob two adjacent houses.
+ */
+public class HouseRobber {
+
+    // ─── Approach 1: DP Tabulation ────────────────────────────────────────────
+    // Time: O(n), Space: O(n)
+    public int rob(int[] nums) {
+        if (nums.length == 1) return nums[0];
+        int[] dp = new int[nums.length];
+        dp[0] = nums[0];
+        dp[1] = Math.max(nums[0], nums[1]);
+        for (int i = 2; i < nums.length; i++)
+            dp[i] = Math.max(dp[i-1], dp[i-2] + nums[i]);
+        return dp[nums.length - 1];
+    }
+
+    // ─── Approach 2: Space-optimized ─────────────────────────────────────────
+    // Time: O(n), Space: O(1)
+    public int robOptimized(int[] nums) {
+        int prev2 = 0, prev1 = 0;
+        for (int num : nums) {
+            int curr = Math.max(prev1, prev2 + num);
+            prev2 = prev1;
+            prev1 = curr;
+        }
+        return prev1;
+    }
+
+    // ─── House Robber II: Circular array ─────────────────────────────────────
+    // Cannot rob both first and last house (they are adjacent in circle).
+    // Solution: max(rob[0..n-2], rob[1..n-1])
+    public int robCircular(int[] nums) {
+        if (nums.length == 1) return nums[0];
+        return Math.max(
+            robRange(nums, 0, nums.length - 2),
+            robRange(nums, 1, nums.length - 1)
+        );
+    }
+
+    private int robRange(int[] nums, int start, int end) {
+        int prev2 = 0, prev1 = 0;
+        for (int i = start; i <= end; i++) {
+            int curr = Math.max(prev1, prev2 + nums[i]);
+            prev2 = prev1;
+            prev1 = curr;
+        }
+        return prev1;
+    }
+}
