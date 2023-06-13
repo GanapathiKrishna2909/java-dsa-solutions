@@ -1,0 +1,82 @@
+package com.dsa.linkedlist;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * LeetCode #146 - LRU Cache
+ *
+ * Design a data structure implementing LRU (Least Recently Used) eviction.
+ *
+ * Both get(key) and put(key, val) must run in O(1) average time.
+ *
+ * Solution: Doubly Linked List (for O(1) removal/insertion) + HashMap (for O(1) lookup)
+ *
+ * Time:  O(1) for both get and put
+ * Space: O(capacity)
+ */
+public class LRUCache {
+
+    private static class Node {
+        int key, val;
+        Node prev, next;
+        Node(int key, int val) { this.key = key; this.val = val; }
+    }
+
+    private final int capacity;
+    private final Map<Integer, Node> map;
+    // Sentinel nodes to avoid null checks
+    private final Node head; // Most Recently Used end
+    private final Node tail; // Least Recently Used end
+
+    public LRUCache(int capacity) {
+        this.capacity = capacity;
+        this.map = new HashMap<>(capacity);
+        head = new Node(-1, -1); // dummy head
+        tail = new Node(-1, -1); // dummy tail
+        head.next = tail;
+        tail.prev = head;
+    }
+
+    public int get(int key) {
+        if (!map.containsKey(key)) return -1;
+        Node node = map.get(key);
+        moveToFront(node); // Mark as recently used
+        return node.val;
+    }
+
+    public void put(int key, int value) {
+        if (map.containsKey(key)) {
+            Node node = map.get(key);
+            node.val = value;
+            moveToFront(node);
+        } else {
+            if (map.size() == capacity) {
+                // Evict LRU (node just before tail)
+                Node lru = tail.prev;
+                remove(lru);
+                map.remove(lru.key);
+            }
+            Node newNode = new Node(key, value);
+            insertAtFront(newNode);
+            map.put(key, newNode);
+        }
+    }
+
+    private void moveToFront(Node node) {
+        remove(node);
+        insertAtFront(node);
+    }
+
+    private void remove(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    private void insertAtFront(Node node) {
+        node.next = head.next;
+        node.prev = head;
+        head.next.prev = node;
+        head.next = node;
+    }
+}
