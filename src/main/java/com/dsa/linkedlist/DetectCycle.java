@@ -1,0 +1,59 @@
+package com.dsa.linkedlist;
+
+import com.dsa.linkedlist.ReverseLinkedList.ListNode;
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * LeetCode #141 - Linked List Cycle
+ * LeetCode #142 - Linked List Cycle II (find cycle start)
+ */
+public class DetectCycle {
+
+    // ─── Approach 1: Floyd's Cycle Detection (Tortoise and Hare) ─────────────
+    // Time: O(n), Space: O(1)
+    // Slow pointer moves 1 step, fast pointer moves 2 steps.
+    // If there's a cycle, they must eventually meet.
+    public boolean hasCycle(ListNode head) {
+        ListNode slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) return true;
+        }
+        return false;
+    }
+
+    // ─── Find cycle start (LeetCode #142) ─────────────────────────────────────
+    // Time: O(n), Space: O(1)
+    // Mathematical proof: when slow and fast meet inside cycle at distance k from start,
+    // moving another pointer from head at same speed will meet slow at cycle entry.
+    public ListNode detectCycleStart(ListNode head) {
+        ListNode slow = head, fast = head;
+        boolean hasCycle = false;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) { hasCycle = true; break; }
+        }
+        if (!hasCycle) return null;
+
+        ListNode finder = head;
+        while (finder != slow) {
+            finder = finder.next;
+            slow = slow.next;
+        }
+        return finder;
+    }
+
+    // ─── Approach 2: HashSet ──────────────────────────────────────────────────
+    // Time: O(n), Space: O(n)
+    public boolean hasCycleHashSet(ListNode head) {
+        Set<ListNode> visited = new HashSet<>();
+        while (head != null) {
+            if (!visited.add(head)) return true;
+            head = head.next;
+        }
+        return false;
+    }
+}
