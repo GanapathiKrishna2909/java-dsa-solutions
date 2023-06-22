@@ -1,0 +1,32 @@
+package com.dsa.trees;
+
+import com.dsa.trees.BinaryTreeTraversal.TreeNode;
+
+/**
+ * LeetCode #236 - Lowest Common Ancestor of a Binary Tree
+ * LeetCode #235 - Lowest Common Ancestor of a BST
+ */
+public class LowestCommonAncestor {
+
+    // ─── General Binary Tree: Recursive ──────────────────────────────────────
+    // Time: O(n), Space: O(h)
+    // Key: If both p and q are found in different subtrees → current node is LCA
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if (root == null || root == p || root == q) return root;
+        TreeNode left = lowestCommonAncestor(root.left, p, q);
+        TreeNode right = lowestCommonAncestor(root.right, p, q);
+        if (left != null && right != null) return root; // found in both subtrees
+        return left != null ? left : right;
+    }
+
+    // ─── BST-specific: Use BST property to navigate ───────────────────────────
+    // Time: O(h), Space: O(1) for iterative
+    public TreeNode lcaOfBST(TreeNode root, TreeNode p, TreeNode q) {
+        while (root != null) {
+            if (p.val < root.val && q.val < root.val) root = root.left;
+            else if (p.val > root.val && q.val > root.val) root = root.right;
+            else return root; // split point = LCA
+        }
+        return null;
+    }
+}
