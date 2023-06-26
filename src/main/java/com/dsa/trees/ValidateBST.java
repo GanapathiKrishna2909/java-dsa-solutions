@@ -1,0 +1,52 @@
+package com.dsa.trees;
+
+import com.dsa.trees.BinaryTreeTraversal.TreeNode;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+/**
+ * LeetCode #98 - Validate Binary Search Tree
+ *
+ * BST Property: For every node, all left descendants < node.val < all right descendants
+ */
+public class ValidateBST {
+
+    // ─── Approach 1: Recursive with bounds ───────────────────────────────────
+    // Time: O(n), Space: O(h)
+    // Pass down valid range [min, max] for each node
+    public boolean isValidBST(TreeNode root) {
+        return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    private boolean validate(TreeNode node, long min, long max) {
+        if (node == null) return true;
+        if (node.val <= min || node.val >= max) return false;
+        return validate(node.left, min, node.val) && validate(node.right, node.val, max);
+    }
+
+    // ─── Approach 2: Inorder traversal should be strictly increasing ──────────
+    // Time: O(n), Space: O(h)
+    private long prev = Long.MIN_VALUE;
+    public boolean isValidBSTInorder(TreeNode root) {
+        if (root == null) return true;
+        if (!isValidBSTInorder(root.left)) return false;
+        if (root.val <= prev) return false;
+        prev = root.val;
+        return isValidBSTInorder(root.right);
+    }
+
+    // ─── Approach 3: Iterative inorder ───────────────────────────────────────
+    public boolean isValidBSTIterative(TreeNode root) {
+        Deque<TreeNode> stack = new ArrayDeque<>();
+        long prevVal = Long.MIN_VALUE;
+        TreeNode curr = root;
+        while (curr != null || !stack.isEmpty()) {
+            while (curr != null) { stack.push(curr); curr = curr.left; }
+            curr = stack.pop();
+            if (curr.val <= prevVal) return false;
+            prevVal = curr.val;
+            curr = curr.right;
+        }
+        return true;
+    }
+}
