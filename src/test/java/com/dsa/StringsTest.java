@@ -1,0 +1,40 @@
+package com.dsa;
+
+import com.dsa.strings.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class StringsTest {
+
+    @Test void longestSubstring() {
+        LongestSubstring ls = new LongestSubstring();
+        assertEquals(3, ls.lengthOfLongestSubstring("abcabcbb"));
+        assertEquals(1, ls.lengthOfLongestSubstring("bbbbb"));
+        assertEquals(3, ls.lengthOfLongestSubstring("pwwkew"));
+        assertEquals(0, ls.lengthOfLongestSubstring(""));
+    }
+
+    @Test void validParentheses() {
+        ValidParentheses vp = new ValidParentheses();
+        assertTrue(vp.isValid("()"));
+        assertTrue(vp.isValid("()[]{}"));
+        assertFalse(vp.isValid("(]"));
+        assertFalse(vp.isValid("([)]"));
+        assertTrue(vp.isValid("{[]}"));
+    }
+
+    @Test void groupAnagrams() {
+        GroupAnagrams ga = new GroupAnagrams();
+        var result = ga.groupAnagrams(new String[]{"eat","tea","tan","ate","nat","bat"});
+        assertEquals(3, result.size());
+    }
+
+    @Test void palindromicSubstring() {
+        PalindromicSubstring ps = new PalindromicSubstring();
+        String r1 = ps.longestPalindrome("babad");
+        assertTrue(r1.equals("bab") || r1.equals("aba"));
+        assertEquals("bb", ps.longestPalindrome("cbbd"));
+        assertEquals(3, ps.countSubstrings("abc"));
+        assertEquals(6, ps.countSubstrings("aaa"));
+    }
+}
