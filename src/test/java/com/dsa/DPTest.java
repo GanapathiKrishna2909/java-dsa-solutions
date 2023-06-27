@@ -1,0 +1,41 @@
+package com.dsa;
+
+import com.dsa.dp.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class DPTest {
+
+    @Test void climbingStairs() {
+        ClimbingStairs cs = new ClimbingStairs();
+        assertEquals(1, cs.climbStairs(1));
+        assertEquals(2, cs.climbStairs(2));
+        assertEquals(3, cs.climbStairs(3));
+        assertEquals(8, cs.climbStairs(5));
+    }
+
+    @Test void coinChange() {
+        CoinChange cc = new CoinChange();
+        assertEquals(3, cc.coinChange(new int[]{1,2,5}, 11));
+        assertEquals(-1, cc.coinChange(new int[]{2}, 3));
+        assertEquals(0, cc.coinChange(new int[]{1}, 0));
+    }
+
+    @Test void lcs() {
+        LongestCommonSubsequence lcs = new LongestCommonSubsequence();
+        assertEquals(3, lcs.lcs("abcde", "ace"));
+        assertEquals(3, lcs.lcs("abc", "abc"));
+        assertEquals(0, lcs.lcs("abc", "def"));
+    }
+
+    @Test void houseRobber() {
+        HouseRobber hr = new HouseRobber();
+        assertEquals(4, hr.rob(new int[]{1,2,3,1}));
+        assertEquals(12, hr.rob(new int[]{2,7,9,3,1}));
+    }
+
+    @Test void knapsack() {
+        KnapsackProblem kp = new KnapsackProblem();
+        assertEquals(220, kp.knapsack1D(new int[]{1,3,4,5}, new int[]{1,4,5,7}, 7));
+    }
+}
