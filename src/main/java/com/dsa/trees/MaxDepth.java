@@ -45,3 +45,5 @@ public class MaxDepth {
         return 1 + Math.min(minDepth(root.left), minDepth(root.right));
     }
 }
+
+// Updated: 2023-06-30
