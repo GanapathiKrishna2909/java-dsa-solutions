@@ -95,3 +95,5 @@ public class LongestSubstring {
         return maxLen;
     }
 }
+
+// Updated: 2023-07-03
