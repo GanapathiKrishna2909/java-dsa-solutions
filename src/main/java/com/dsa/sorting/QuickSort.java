@@ -95,3 +95,5 @@ public class QuickSort {
 
     public void sort(int[] arr) { quickSort(arr, 0, arr.length - 1); }
 }
+
+// Updated: 2023-07-05
