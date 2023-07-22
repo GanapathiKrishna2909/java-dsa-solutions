@@ -77,3 +77,5 @@ public class MergeIntervals {
         return result.toArray(new int[0][]);
     }
 }
+
+// Updated: 2023-07-22
