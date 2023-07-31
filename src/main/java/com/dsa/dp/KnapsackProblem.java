@@ -74,3 +74,5 @@ public class KnapsackProblem {
         return items.stream().mapToInt(Integer::intValue).toArray();
     }
 }
+
+// Updated: 2023-07-31
