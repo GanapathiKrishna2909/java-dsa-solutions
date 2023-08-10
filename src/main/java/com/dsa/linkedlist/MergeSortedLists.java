@@ -50,3 +50,5 @@ public class MergeSortedLists {
         return dummy.next;
     }
 }
+
+// Updated: 2023-08-10
