@@ -85,3 +85,5 @@ public class MergeSort {
 
     public void sort(int[] arr) { mergeSort(arr, 0, arr.length - 1); }
 }
+
+// Updated: 2023-10-13
