@@ -131,3 +131,5 @@ public class MergeIntervals {
 // Updated: 2025-12-05
 
 // Updated: 2025-12-09
+
+// Updated: 2025-12-23
